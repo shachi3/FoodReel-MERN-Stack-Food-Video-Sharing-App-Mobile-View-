@@ -1,0 +1,163 @@
+/* Page / container */
+.reels-page {
+  position: relative;
+  background: #000;
+  color: #fff;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* Full-page scroll container */
+.reels-container {
+  scroll-snap-type: y mandatory;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+/* Each reel item takes full screen */
+.reel-item {
+  position: relative;
+  height: 100vh;
+  scroll-snap-align: start;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+}
+
+/* Video fills the screen */
+.reel-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Right-side action column */
+.reel-actions {
+  position: absolute;
+  right: 18px;
+  top: 40%;
+  transform: translateY(-40%);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  z-index: 30;
+}
+/* Like animation bounce */
+.heart-icon {
+  transition: transform 0.2s ease, fill 0.2s ease;
+}
+
+.action-btn.liked .heart-icon {
+  animation: pop 0.35s ease forwards;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.4);
+  }
+  100% {
+    transform: scale(1.05);
+  }
+}
+
+.action-btn {
+  background: transparent;
+  border: none;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 6px;
+  opacity: 0.95;
+}
+.action-btn svg { display: block; }
+.action-count {
+  font-size: 12px;
+  color: #fff;
+  margin-top: 2px;
+}
+
+.action-btn.saved svg {
+  transform: scale(1.2);
+  transition: transform 0.2s ease, fill 0.2s ease;
+}
+
+
+/* Overlay content */
+.reel-overlay {
+  position: absolute;
+  left: 16px;
+  bottom: 78px; /* leave room for bottom nav */
+  z-index: 30;
+  max-width: 72%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Description (max 2 lines) */
+.reel-desc {
+  font-size: 16px;
+  color: #fff;
+  margin-bottom: 12px;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+  line-height: 1.2;
+  max-width: 90%;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2; /* limit to 2 lines */
+  -webkit-box-orient: vertical;
+  text-overflow: ellipsis;
+}
+
+/* Visit Store button */
+.reel-store-link {
+  display: inline-block;
+  background: rgba(150, 50, 50, 0.85);
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+  transition: all 0.3s ease;
+}
+
+.reel-store-link:hover {
+  background: #ff4757;
+  color: #fff;
+}
+
+/* Bottom nav positioning (space reserved) */
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 62px;
+  background: rgba(10,10,10,0.95);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  z-index: 60;
+}
+
+/* saved placeholder */
+.saved-placeholder {
+  padding: 110px 20px 80px;
+  text-align: center;
+  color: #fff;
+}
+
+/* Hide scrollbars for clean look */
+.reels-container::-webkit-scrollbar {
+  width: 0;
+  background: transparent;
+}

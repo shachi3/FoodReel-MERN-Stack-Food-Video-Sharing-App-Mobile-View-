@@ -1,0 +1,28 @@
+:root {
+  --primary-bg-light: #f9f9f9;
+  --primary-bg-dark: #181818;
+  --primary-text-light: #181818;
+  --primary-text-dark: #f9f9f9;
+  --accent: #4f8cff;
+  --border-radius: 8px;
+  --input-bg-light: #fff;
+  --input-bg-dark: #232323;
+  --input-border: #e0e0e0;
+  --transition: 0.2s;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --primary-bg: var(--primary-bg-dark);
+    --primary-text: var(--primary-text-dark);
+    --input-bg: var(--input-bg-dark);
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --primary-bg: var(--primary-bg-light);
+    --primary-text: var(--primary-text-light);
+    --input-bg: var(--input-bg-light);
+  }
+}
